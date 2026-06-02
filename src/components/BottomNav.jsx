@@ -1,12 +1,19 @@
-const TABS = [
+const BASE_TABS = [
   { key: 'timeline', label: 'タイムライン', icon: '◐' },
   { key: 'profile', label: 'じぶん', icon: '○' },
 ];
 
-export default function BottomNav({ view, onChange }) {
+const TEACHER_TAB = { key: 'analysis', label: '子どもたち', icon: '◇' };
+
+export default function BottomNav({ view, onChange, currentRole }) {
+  const tabs =
+    currentRole === 'teacher'
+      ? [BASE_TABS[0], TEACHER_TAB, BASE_TABS[1]]
+      : BASE_TABS;
+
   return (
     <nav className="bottom-nav" aria-label="メインナビ">
-      {TABS.map((t) => (
+      {tabs.map((t) => (
         <button
           key={t.key}
           type="button"

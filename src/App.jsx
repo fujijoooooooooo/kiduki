@@ -5,6 +5,7 @@ import PostForm from './components/PostForm';
 import RoleSelect from './components/RoleSelect';
 import BottomNav from './components/BottomNav';
 import Profile from './components/Profile';
+import ChildrenAnalysis from './components/ChildrenAnalysis';
 import { initialPosts } from './data/mockPosts';
 import './App.css';
 
@@ -78,6 +79,9 @@ function App() {
       {view === 'timeline' && (
         <Timeline posts={posts} currentRole={currentRole} />
       )}
+      {view === 'analysis' && currentRole === 'teacher' && (
+        <ChildrenAnalysis />
+      )}
       {view === 'profile' && (
         <Profile
           posts={posts}
@@ -97,7 +101,7 @@ function App() {
         </button>
       )}
 
-      <BottomNav view={view} onChange={setView} />
+      <BottomNav view={view} onChange={setView} currentRole={currentRole} />
 
       {isFormOpen && (
         <PostForm
